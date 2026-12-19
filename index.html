@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hunt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d0e10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hunt">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <div class="panel" id="panel">
+      <div class="tcol">
+        <div class="eyebrow" id="eyebrow">Week 1 of 12</div>
+        <h1 id="h1"><span id="dayTitle">Upper A</span><span class="h1wk" id="h1wk"> · Week 1</span></h1>
+        <div class="focus" id="dayFocus"></div>
+      </div>
+      <span class="fcount" id="foldCount" aria-hidden="true">0/0</span>
+      <button class="gearbtn" id="settingsBtn" type="button" aria-label="Settings"><svg class="i gear" viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.55 1z"/></svg><span class="gw" id="gearWord">Settings</span></button>
+    </div>
+    <div class="coll" id="coll">
+      <div class="days" id="days" role="group" aria-label="Training day"></div>
+      <div class="weeks" id="weeks" role="group" aria-label="Week"></div>
+      <div class="prog"><span id="count">0 / 0 sets</span><div class="track"><i id="trackFill"></i></div></div>
+    </div>
+  </div>
+</header>
+<div id="hdrSpacer" aria-hidden="true"></div>
+
+<main class="wrap">
+  <div id="banner"></div>
+  <div id="list"></div>
+  <button class="btn editday" id="editDayBtn" type="button">Edit Upper A</button>
+</main>
+
+<div class="sw" id="sw">
+  <div class="sw-fill" id="swFill"></div>
+  <div class="sw-in">
+    <div class="sw-time" id="swTime">0:00</div>
+    <div class="sw-info" id="swInfo" role="button" tabindex="0" aria-label="Go to the current exercise"><b id="swName">Rest stopwatch</b><span id="swTgt">Tap ✓ on a set</span></div>
+    <button class="btn fill" id="swToggle" type="button">Start</button>
+    <button class="btn" id="swReset" type="button">Reset</button>
+  </div>
+</div>
+
+<!-- Settings -->
+<div class="view ios" id="setView" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+  <div class="wrap">
+    <div class="navbar"><span></span><button class="navbtn strong" type="button" id="setDone">Done</button></div>
+    <h1 class="ltitle" id="setTitle">Settings</h1>
+    <div class="grp"><button class="row pcard" type="button" id="rowPlan"><span class="t"><small>Program</small><b id="pcName"></b><span class="sub" id="pcSub"></span></span><span class="pdots" id="pcDots"></span></button>
+      <button class="row" type="button" id="rowPlans"><span class="ico" style="background:#5c4a36"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h7"/><path d="M9 14h7"/></svg></span><span class="rl">Programs</span><span class="rv" id="rowPlansVal">1</span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="grp-h">Logging</div>
+    <div class="grp">
+      <div class="row"><span class="ico" style="background:#3d434b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg></span><span class="rl">Rest clock</span>
+        <span class="seg" id="segClock" role="radiogroup" aria-label="Rest clock"><button type="button" role="radio" aria-checked="true" data-v="stopwatch">Stopwatch</button><button type="button" role="radio" aria-checked="false" data-v="timer">Timer</button></span></div>
+      <div class="row"><span class="ico" style="background:#3d434b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M8 11v2"/><path d="M12 11v2"/><path d="M16 11v2"/></svg></span><span class="rl">Rest bar buttons</span>
+        <span class="seg" id="segSwb" role="radiogroup" aria-label="Rest bar buttons"><button type="button" role="radio" aria-checked="true" data-v="words">Words</button><button type="button" role="radio" aria-checked="false" data-v="icons">Icons</button></span></div>
+      <label class="row" for="swSound"><span class="ico" style="background:#5c4a36"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="rl">Timer sound</span><input type="checkbox" role="switch" class="swt" id="swSound" checked></label>
+      <div class="row" id="rowVol"><span class="ico" style="background:#5c4a36"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg></span><span class="rl rvol">Volume</span><input type="range" class="vol" id="vol" min="5" max="100" step="5" value="80" aria-label="Timer volume"></div>
+      <label class="row" for="swSilent" id="rowSilent"><span class="ico" style="background:#5c4a36"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 9.6-4.8"/><path d="M18 11v5l2 2H4"/><path d="M10 21h4"/><path d="M3 3l18 18"/></svg></span><span class="rl">Play on silent<small class="rsub" id="silentSub">Music from other apps pauses for the beep</small></span><input type="checkbox" role="switch" class="swt" id="swSilent" checked></label>
+      <label class="row" for="swRir"><span class="ico" style="background:#545049"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18V9"/><path d="M10 18V6"/><path d="M15 18v-5"/><path d="M20 18v-8"/></svg></span><span class="rl">RIR</span><input type="checkbox" role="switch" class="swt" id="swRir" checked></label>
+      <div class="row"><span class="ico" style="background:#3a4a5e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10"/><path d="M3 10v4"/><path d="M18 7v10"/><path d="M21 10v4"/><path d="M6 12h12"/></svg></span><span class="rl">Units</span>
+        <span class="seg" id="segUnit" role="radiogroup" aria-label="Units"><button type="button" role="radio" aria-checked="true" data-v="kg">Kg</button><button type="button" role="radio" aria-checked="false" data-v="lb">Lb</button></span></div>
+      <label class="row" for="swAwake" id="rowAwake"><span class="ico" style="background:#4a4f57"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v18H8z"/><path d="M12 6.5h.01"/><path d="M12 10v5"/></svg></span><span class="rl">Keep screen on</span><input type="checkbox" role="switch" class="swt" id="swAwake" checked></label>
+    </div>
+    <div class="grp-h">General</div>
+    <div class="grp"><button class="row" type="button" id="rowLang"><span class="ico" style="background:#3a4a5e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></span><span class="rl">Language</span><span class="rv" id="rowLangVal">English</span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="row" type="button" id="rowIcon"><span class="ico" style="background:#4a4f57"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/><path d="M8 12h8"/><path d="M9 9v6"/><path d="M15 9v6"/></svg></span><span class="rl">App icon</span><img class="rvicon" id="rowIconImg" alt=""><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><div class="row"><span class="ico" style="background:#4a4f57"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4z"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span class="rl">Settings button</span>
+        <span class="seg" id="segGear" role="radiogroup" aria-label="Settings button"><button type="button" role="radio" aria-checked="true" data-v="icon">Icon</button><button type="button" role="radio" aria-checked="false" data-v="word">Word</button></span></div></div>
+    <div class="grp-h">Data</div>
+    <div class="grp"><button class="row" type="button" id="rowExport"><span class="ico" style="background:#4a4f57"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 14v5h14v-5"/></svg></span><span class="rl">Export &amp; backup</span><span class="rv" id="rowExportVal"></span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button class="row" type="button" id="rowShare"><span class="ico" style="background:#4a4f57"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/><path d="M12 8v8"/><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"/></svg></span><span class="rl">Share Hunt</span><span class="rv" id="rowShareVal"></span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    <div class="grp-f">Your workouts are saved only on this iPhone. Sharing Hunt sends the app link, never your workouts or notes.</div>
+    <div class="ver">Hunt 2.1</div>
+  </div>
+</div>
+
+<!-- Settings › Programs -->
+<div class="view ios push" id="planView" role="dialog" aria-modal="true" aria-labelledby="planTitle">
+  <div class="wrap">
+    <div class="navbar"><button class="navbtn" type="button" id="planBack"><svg class="chv back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Settings</button><span></span></div>
+    <h1 class="ltitle" id="planTitle">Programs</h1>
+    <div class="grp" id="planList"></div>
+    <div class="grp" style="margin-top:12px"><button class="row act" type="button" id="planNew">New program</button></div>
+    <div class="grp-f">Tap a program to train with it. Each program keeps its own days, blocks and logged numbers, so switching never loses anything. Tap ⓘ to rename, copy or delete.</div>
+  </div>
+</div>
+
+<!-- Settings › Programs › one program -->
+<div class="view ios push" id="planEdView" role="dialog" aria-modal="true" aria-labelledby="planEdTitle">
+  <div class="wrap">
+    <div class="navbar"><button class="navbtn" type="button" id="planEdBack"><svg class="chv back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="planEdBackLbl"></span></button><span></span></div>
+    <h1 class="ltitle" id="planEdTitle">My program</h1>
+    <div class="grp-h">Name</div>
+    <div class="grp"><div class="row ta"><input class="rowin" type="text" id="peName" autocomplete="off" maxlength="28" aria-label="Program name" placeholder="e.g. Push Pull Legs"></div></div>
+    <div class="grp" id="peUseGrp" style="margin-top:22px"><button class="row act" type="button" id="peUse">Train with this program</button></div>
+    <div class="grp-f" id="peUseFoot">Switch to this program to edit its workout days.</div>
+    <div id="peDays">
+      <div class="grp-h">Workout days</div>
+      <div class="grp" id="daysList"></div>
+      <div class="grp" style="margin-top:12px"><button class="row act" type="button" id="dayAddRow">Add workout day</button><button class="row act" type="button" id="dayImportRow">Import workout day</button></div>
+      <input type="file" id="dayFile" accept=".json,application/json,text/plain" hidden>
+      <div class="grp-f">Tap a day to rename it or change its description, weekday, color and exercises. Drag the handle to change the order of the day buttons. To import a day a friend sent you, save the file to Files first.</div>
+      <div class="grp" style="margin-top:22px"><button class="row" type="button" id="rowBlock"><span class="ico" style="background:#545049"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v15H4z"/><path d="M4 10h16"/><path d="M9 3v4"/><path d="M15 3v4"/></svg></span><span class="rl">Training block</span><span class="rv" id="rowBlockVal">Block 1</span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="grp" style="margin-top:22px"><button class="row act" type="button" id="peCopy">Make a copy</button></div>
+    <div class="grp-f">The copy has the same days and exercises, starting from Week 1 with nothing logged.</div>
+    <div class="grp" style="margin-top:22px"><button class="row act danger" type="button" id="peDelete">Delete program</button></div>
+    <div class="grp-f" id="peDelFoot">Deleting removes the program and everything logged in it from this iPhone. Save a backup first if you want to keep it.</div>
+  </div>
+</div>
+
+<!-- Settings › App icon -->
+<div class="view ios push" id="iconView" role="dialog" aria-modal="true" aria-labelledby="iconTitle">
+  <div class="wrap">
+    <div class="navbar"><button class="navbtn" type="button" id="iconBack"><svg class="chv back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Settings</button><span></span></div>
+    <h1 class="ltitle" id="iconTitle">App icon</h1>
+    <div class="iprev"><img id="iconPrev" alt="Icon preview"><div class="iprev-l"><b>Hunt</b><span class="hint" id="iconWarn" hidden>Low contrast: the barbell may be hard to see on the Home Screen.</span></div></div>
+    <div class="grp-h">Background</div>
+    <div class="grp cgrid" id="iconBgGrid"></div>
+    <div class="grp-h">Barbell</div>
+    <div class="grp cgrid" id="iconFgGrid"></div>
+    <div class="grp" style="margin-top:12px"><button class="row act" type="button" id="iconDefault">Default colors</button></div>
+    <div class="grp-h">Apply to Home Screen</div>
+    <div class="grp isteps">
+      <div class="row ta"><span class="num">1</span><span class="rl">Save a backup to Files.</span><button class="btn" type="button" id="iconBackup">Backup</button></div>
+      <div class="row ta"><span class="num">2</span><span class="rl">Copy the icon link and open it in Safari.</span><button class="btn" type="button" id="iconCopy">Copy link</button></div>
+      <div class="row ta"><span class="num">3</span><span class="rl">In Safari, tap Share, then Add to Home Screen.</span></div>
+      <div class="row ta"><span class="num">4</span><span class="rl">Open the new Hunt icon: Settings › Export &amp; backup › Restore.</span></div>
+      <div class="row ta"><span class="num">5</span><span class="rl">Delete the old Hunt icon.</span></div>
+    </div>
+    <div class="grp-f">The iPhone reads an app's icon only when it's added to the Home Screen, and every Home Screen copy of Hunt keeps its own data. That's why a new icon means adding Hunt again and restoring your backup.</div>
+  </div>
+</div>
+
+<!-- Safari: adding Hunt with custom icon colors -->
+<div class="iadd" id="iconAdd" hidden><img id="iconAddImg" alt=""><div><b>Ready to add Hunt with your icon</b><span>Tap Share, then Add to Home Screen.</span></div><button class="navbtn" type="button" id="iconAddClose" aria-label="Close">✕</button></div>
+
+<!-- Settings › Training block -->
+<div class="view ios push" id="blockView" role="dialog" aria-modal="true" aria-labelledby="blockTitle">
+  <div class="wrap">
+    <div class="navbar"><button class="navbtn" type="button" id="blockBack"><svg class="chv back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="blockBackLbl"></span></button><span></span></div>
+    <h1 class="ltitle" id="blockTitle">Training block</h1>
+    <div class="grp" id="blockList"></div>
+    <div class="grp-f">Each block is 12 weeks, with deloads on its 6th and 12th week. Weeks keep counting, so Block 2 is weeks 13–24.</div>
+    <div class="grp" style="margin-top:22px"><button class="row act" type="button" id="blockNew">Start Block 2</button></div>
+    <div class="grp-f" id="blockFoot"></div>
+  </div>
+</div>
+
+<!-- Settings › Workout days › one day -->
+<div class="view ios push" id="dayEdView" role="dialog" aria-modal="true" aria-labelledby="dayEdTitle">
+  <div class="wrap">
+    <div class="navbar"><button class="navbtn" type="button" id="dayEdBack"><svg class="chv back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="dayEdBackLbl"></span></button><span></span></div>
+    <h1 class="ltitle" id="dayEdTitle">Upper A</h1>
+    <div class="grp-h">Title</div>
+    <div class="grp"><div class="row ta"><input class="rowin" type="text" id="deName" autocomplete="off" maxlength="18" aria-label="Day title" placeholder="e.g. Upper A"></div></div>
+    <div class="grp-h">Description</div>
+    <div class="grp"><div class="row ta"><input class="rowin" type="text" id="deFocus" autocomplete="off" maxlength="60" aria-label="Day description" placeholder="e.g. Shoulders, upper chest and lats"></div></div>
+    <div class="grp-f">Shown under the title on the workout screen.</div>
+    <div class="grp" style="margin-top:22px">
+      <button class="row" type="button" id="deDow"><span class="rl">Weekday</span><span class="rv" id="deDowVal">None</span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="row" type="button" id="deColor"><span class="rl">Color</span><span class="rv" id="deColorVal"></span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button class="row" type="button" id="deExercises"><span class="rl">Exercises</span><span class="rv" id="deExVal">0</span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="grp" style="margin-top:22px"><button class="row act" type="button" id="deShare">Share this day</button></div>
+    <div class="grp-f">Sends the day as a file, with or without your Kg, Reps and RIR. Notes and variants are never included.</div>
+    <div class="grp" style="margin-top:22px"><button class="row act danger" type="button" id="deDelete">Delete day</button></div>
+    <div class="grp-f">Deleting removes the day and its exercises from your program. Numbers you already logged stay in your backups.</div>
+  </div>
+</div>
+
+<!-- color catalog -->
+<div class="view ios push" id="colorView" role="dialog" aria-modal="true" aria-labelledby="colTitle">
+  <div class="wrap">
+    <div class="navbar"><button class="navbtn" type="button" id="colBack"><svg class="chv back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="colBackLbl">Day</span></button><span></span></div>
+    <h1 class="ltitle" id="colTitle">Color</h1>
+    <div class="colprev" id="colPreview"><b id="colPreviewName">Upper A</b><span id="colPreviewDow">Mon</span></div>
+    <div class="grp cgrid" id="colorGrid"></div>
+    <div class="grp-f">The color fills the day button, the header bar, exercise numbers and Done checks. A small label shows when another day already uses a color.</div>
+  </div>
+</div>
+
+<!-- one-choice list -->
+<div class="view ios push" id="choiceView" role="dialog" aria-modal="true" aria-labelledby="chTitle">
+  <div class="wrap">
+    <div class="navbar"><button class="navbtn" type="button" id="chBack"><svg class="chv back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="chBackLbl"></span></button><span></span></div>
+    <h1 class="ltitle" id="chTitle">Choose</h1>
+    <div class="grp" id="chList"></div>
+    <div class="grp-f" id="chFoot" hidden></div>
+  </div>
+</div>
+
+<!-- Export -->
+<div class="view ios push" id="exportView" role="dialog" aria-modal="true" aria-labelledby="exTitle">
+  <div class="wrap">
+    <div class="navbar"><button class="navbtn" type="button" id="exportClose"><svg class="chv back" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Settings</button><span></span></div>
+    <h1 class="ltitle" id="exTitle">Export &amp; backup</h1>
+    <div class="grp-f" id="lastExport" style="margin-top:-8px"></div>
+    <div class="grp-h">Send to Claude or Excel</div>
+    <div class="grp"><button class="row act" type="button" id="shareTable">Share CSV file</button><button class="row act" type="button" id="copyTable">Copy table</button></div>
+    <div class="grp-f">A spreadsheet layout in English: Kg, then Reps and RIR for every set, one column per week, plus Variant and Note rows.</div>
+    <div class="grp-h">Backup</div>
+    <div class="grp"><button class="row act" type="button" id="shareBackup">Share backup file</button><button class="row act" type="button" id="copyBackup">Copy backup</button></div>
+    <div class="grp-f">Everything: your program, every edit, all logs and notes. Save one in Files every week.</div>
+    <div class="msg" id="msg" role="status" aria-live="polite"></div>
+    <div class="grp-h">Restore</div>
+    <div class="grp">
+      <label class="row act" for="restoreFile">Choose backup file</label><input type="file" id="restoreFile" accept=".json,.txt,application/json,text/plain" hidden>
+      <div class="row ta"><textarea class="pastebox" id="restoreText" placeholder="…or paste a backup here" aria-label="Paste a backup"></textarea></div>
+      <button class="row act" type="button" id="restoreBtn">Restore</button>
+    </div>
+    <div class="grp-f">Logs from the backup are merged into what you have.</div>
+    <div class="msg" id="restoreMsg" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<!-- Edit day -->
+<div class="view" id="dayView" role="dialog" aria-modal="true" aria-labelledby="dayViewTitle">
+  <div class="wrap">
+    <div class="vtop"><button class="btn ghost" type="button" id="dayCancel">Cancel</button><h2 id="dayViewTitle">Edit Upper A</h2><button class="btn fill" type="button" id="daySave">Save</button></div>
+    <p class="hint" id="dayHint">Tap an exercise to change it. Drag the handle to reorder.</p>
+    <div id="dayList"></div>
+    <div class="addrow"><button class="add" type="button" id="dayAdd">+ Add exercise</button><button class="add dict" type="button" id="dayDictate"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>Dictate</button></div>
+  </div>
+</div>
+
+<!-- Dictate exercises -->
+<div class="view" id="dictView" role="dialog" aria-modal="true" aria-labelledby="dictTitle">
+  <div class="wrap">
+    <div class="vtop"><button class="btn ghost" type="button" id="dictCancel">Cancel</button><h2 id="dictTitle">Dictate</h2><span style="min-width:72px"></span></div>
+    <div class="dhelp">
+      <p>Tap the box, then the microphone on the keyboard. Say each exercise with its sets and reps, and a rest time if you like. Say "next" or pause between exercises.</p>
+      <p class="dex" id="dictExample"></p>
+      <p class="dtip">No microphone on the keyboard? Turn on Settings › General › Keyboard › Enable Dictation.</p>
+    </div>
+    <textarea class="in dtext" id="dictText" aria-label="Dictated exercises" placeholder="Speak or type here"></textarea>
+    <div class="dprev-h"><span class="lbl">Preview</span><span class="hint" id="dictCount"></span></div>
+    <div id="dictList"></div>
+    <button class="dgo" type="button" id="dictAdd" disabled>Add exercises</button>
+  </div>
+</div>
+
+<!-- Program builder -->
+<div class="view" id="bldView" role="dialog" aria-modal="true" aria-labelledby="bldTitle">
+  <div class="wrap">
+    <div class="vtop"><button class="btn ghost" type="button" id="bldCancel">Cancel</button><h2 id="bldTitle">Build for me</h2><span style="min-width:72px"></span></div>
+    <p class="hint">Answer a few questions and Hunt drafts a program from the exercise library. You'll see it before anything is saved, and you can edit everything afterwards.</p>
+    <div class="bq"><span class="lbl">Sex</span><span class="seg" id="bSex"></span></div>
+    <div class="bq"><span class="lbl">Days per week</span><span class="seg" id="bDays"></span></div>
+    <div class="bq"><span class="lbl">Minutes per session</span><span class="seg" id="bTime"></span></div>
+    <div class="bq col"><span class="lbl">Main goal</span><div class="bgoals" id="bGoal"></div></div>
+    <div class="bq col"><span class="lbl">Add-ons</span><div class="chips wrapc" id="bAdd"></div></div>
+    <div class="bq col"><span class="lbl">Experience</span><span class="seg wide" id="bExp"></span></div>
+    <div class="bq col"><span class="lbl">Equipment</span><span class="seg wide" id="bEq"></span></div>
+    <div class="bq col"><span class="lbl">Focus areas</span><div class="chips wrapc" id="bFocus"></div><span class="hint">They get a little more work. Leave empty for a balanced program.</span></div>
+    <div class="bq col"><span class="lbl">Areas to protect</span><div class="chips wrapc" id="bProt"></div><span class="hint">Exercises that often bother these areas are swapped for friendlier ones, and a short protective exercise is added. If something hurts, check with a physiotherapist.</span></div>
+    <button class="dgo" type="button" id="bldGo">Preview program</button>
+  </div>
+</div>
+
+<!-- Program builder › preview -->
+<div class="view" id="prvView" role="dialog" aria-modal="true" aria-labelledby="prvTitle">
+  <div class="wrap">
+    <div class="vtop"><button class="btn ghost" type="button" id="prvBack"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Change</button><h2 id="prvTitle">Preview</h2><button class="btn ghost" type="button" id="prvShuffle">Shuffle</button></div>
+    <div class="f2"><label class="lbl" for="prvName">Program name</label><input class="in" type="text" id="prvName" maxlength="28" autocomplete="off"></div>
+    <p class="hint" id="prvSum"></p>
+    <div id="prvDays"></div>
+    <button class="dgo" type="button" id="prvCreate">Create program</button>
+  </div>
+</div>
+
+<!-- Exercise library -->
+<div class="view" id="libView" role="dialog" aria-modal="true" aria-labelledby="libTitle">
+  <div class="wrap">
+    <div class="vtop"><button class="btn ghost" type="button" id="libCancel">Cancel</button><h2 id="libTitle">Add exercise</h2><span style="min-width:72px"></span></div>
+    <div class="lsearch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M20 20l-4-4"/></svg><input type="search" id="libQ" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Search exercises" aria-label="Search exercises"></div>
+    <div class="chips" id="libCats" role="group" aria-label="Muscle group"></div>
+    <div class="chips" id="libEq" role="group" aria-label="Equipment"></div>
+    <button class="lcustom" type="button" id="libCustom">+ Custom exercise</button>
+    <div id="libList"></div>
+  </div>
+</div>
+
+<!-- Exercise library › how-to card -->
+<div class="view" id="cardView" role="dialog" aria-modal="true" aria-labelledby="cardName">
+  <div class="wrap">
+    <div class="vtop"><button class="btn ghost" type="button" id="cardBack"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Library</button><span></span></div>
+    <h1 class="lcname" id="cardName"></h1>
+    <div class="ctags" id="cardTags"></div>
+    <div class="cmus" id="cardMus"></div>
+    <div class="cmap" id="cardMap"></div>
+    <div class="csug" id="cardSug"></div>
+    <div id="cardBody"></div>
+    <button class="dgo" type="button" id="cardAdd">Add</button>
+  </div>
+</div>
+
+<!-- Edit exercise -->
+<div class="view" id="exView" role="dialog" aria-modal="true" aria-labelledby="exViewTitle">
+  <div class="wrap">
+    <div class="vtop"><button class="btn ghost" type="button" id="exCancel">Cancel</button><h2 id="exViewTitle">Edit exercise</h2><button class="btn fill" type="button" id="exSave">Save</button></div>
+    <div class="f2"><label class="lbl" for="exName">Exercise name</label><input class="in" type="text" id="exName" autocomplete="off" placeholder="e.g. Cable Lateral Raise"></div>
+    <div class="err" id="exErr"></div>
+    <div class="f2"><label class="lbl" for="exNote">Exercise notes</label><textarea class="in exnote" id="exNote" rows="2" placeholder="e.g. seat height 4, slow negatives"></textarea><p class="hint xn">The first line shows under the exercise name.</p></div>
+    <div class="g2">
+      <div><span class="lbl">Sets</span><button class="in c val wv" type="button" id="vSets" aria-label="Sets"></button></div>
+      <div><span class="lbl">Rest</span><div class="mmss"><button class="in c val wv" type="button" id="vRestM" aria-label="Rest minutes"></button><b aria-hidden="true">:</b><button class="in c val wv" type="button" id="vRestS" aria-label="Rest seconds"></button></div></div>
+    </div>
+    <div class="rmode"><span class="seg" id="exKind" role="radiogroup" aria-label="Count"><button type="button" role="radio" aria-checked="true" data-v="reps">Reps</button><button type="button" role="radio" aria-checked="false" data-v="sec">Seconds</button></span><span class="seg" id="exRepMode" role="radiogroup" aria-label="Target"><button type="button" role="radio" aria-checked="true" data-v="range">Range</button><button type="button" role="radio" aria-checked="false" data-v="fixed">Fixed</button></span></div>
+    <div class="g2" id="gReps" hidden>
+      <div><span class="lbl">Every set</span><button class="in c val wv" type="button" id="vReps" aria-label="Every set"></button></div>
+    </div>
+    <div class="g2" id="gRange">
+      <div><span class="lbl">From</span><button class="in c val wv" type="button" id="vMin" aria-label="From"></button></div>
+      <div><span class="lbl">To</span><button class="in c val wv" type="button" id="vMax" aria-label="To"></button></div>
+    </div>
+    <p class="hint" id="exRows"></p>
+    <div class="wu">
+      <div class="wu-h"><span class="lbl">Warm-up sets</span><span class="hint" id="wuHint">Optional. A fixed plan, not logged each week.</span></div>
+      <div id="wuList"></div>
+      <button class="add wu-add" type="button" id="wuAdd">+ Add warm-up set</button>
+      <div class="g2" id="wuRest" hidden>
+        <div><span class="lbl">Warm-up rest</span><div class="mmss" id="wuStp"><button class="in c val wv" type="button" id="vWRestM" aria-label="Warm-up rest minutes"></button><b aria-hidden="true">:</b><button class="in c val wv" type="button" id="vWRestS" aria-label="Warm-up rest seconds"></button></div></div>
+        <label class="wu-same" for="wuSame"><span class="lbl">Same as sets</span><input type="checkbox" role="switch" class="swt" id="wuSame"></label>
+      </div>
+    </div>
+    <div class="note" id="exNoteWeek"></div>
+    <button class="btn danger" type="button" id="exRemove">Remove exercise</button>
+  </div>
+</div>
+
+<div class="ipk" id="ipk"><div id="ipkWrap"></div></div>
+
+<!-- Scroll-wheel picker -->
+<div class="pk-bg" id="pkBg">
+  <div class="pk" role="dialog" aria-modal="true" aria-labelledby="pkTitle">
+    <div class="pk-top"><button class="navbtn" type="button" id="pkType">Type</button><div class="pk-t"><b id="pkTitle">Set 1</b><span id="pkSub"></span></div><button class="navbtn strong" type="button" id="pkDone">Done</button></div>
+    <div class="pk-cols" id="pkCols"></div>
+    <div class="pk-typed" id="pkTyped" hidden></div>
+  </div>
+</div>
+
+<!-- Notes pop-up -->
+<div class="pop-bg" id="noteBg">
+  <div class="pop" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+    <div class="pop-top"><div><div class="eyebrow" id="noteWeek">Week 3</div><h2 id="noteTitle">Notes</h2></div><button class="btn fill" type="button" id="noteDone">Done</button></div>
+    <textarea class="in note-in" id="noteText" placeholder="How it felt, machine settings, pain, what to change next time"></textarea>
+    <div class="note-last" id="noteLast" hidden><span class="lbl" id="noteLastLbl">Week 2</span><p id="noteLastText"></p></div>
+  </div>
+</div>
+
+<!-- choose what goes into the table -->
+<div class="ts-bg" id="tsBg"><div class="ts" role="dialog" aria-modal="true" aria-labelledby="tsTitle">
+  <div class="ts-top"><button class="navbtn" type="button" id="tsCancel">Cancel</button><b id="tsTitle">Share table</b><span style="min-width:64px"></span></div>
+  <div class="ts-body">
+    <div class="grp-h" id="tsBlocksH">Blocks</div>
+    <div class="grp" id="tsBlocks"></div>
+    <div class="grp-h">Workout days</div>
+    <div class="grp" id="tsDays"></div>
+    <div class="grp-f">Pick what goes into the table. At least one of each stays ticked.</div>
+  </div>
+  <button class="ts-go" type="button" id="tsGo">Share</button>
+</div></div>
+
+<!-- action sheet -->
+<div class="as-bg" id="asBg"><div class="as" role="dialog" aria-modal="true" aria-labelledby="asTitle">
+  <div class="as-grp"><div class="as-t" id="asTitle"></div><div id="asList"></div></div>
+  <button class="as-b as-cancel" type="button" id="asCancel">Cancel</button>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="seed.js"></script>
+<script src="i18n.js"></script>
+<script src="dictate.js"></script>
+<script src="bodymap.js"></script>
+<script src="builder.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
