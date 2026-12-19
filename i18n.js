@@ -2,6 +2,7 @@
 var I18N={
 "en": {
 "Done.col": "Done",
+"Workout days.swipe": "Workout days",
 "Reps.seg": "Reps",
 "Sec.col": "Sec",
 "wd:Mon": "Mon",
@@ -478,7 +479,12 @@ var I18N={
 "{0} sets = {0} rows to log Seconds": "{0} serie = {0} righe per registrare i secondi",
 "{0} sets = {0} rows to log Seconds and RIR": "{0} serie = {0} righe per registrare secondi e RIR",
 "Set {0} seconds": "Serie {0} secondi",
-"Remove {0}": "Rimuovi {0}"
+"Remove {0}": "Rimuovi {0}",
+"Reset button": "Pulsante Reimposta",
+"Swipe between": "Scorri tra",
+"Workout days.swipe": "Giorni",
+"Weeks": "Settimane",
+"Off": "No"
 },
 "es": {
 "{0} / {1} sets": "{0} / {1} series",
@@ -946,7 +952,12 @@ var I18N={
 "{0} sets = {0} rows to log Seconds": "{0} series = {0} filas para registrar segundos",
 "{0} sets = {0} rows to log Seconds and RIR": "{0} series = {0} filas para registrar segundos y RIR",
 "Set {0} seconds": "Serie {0} segundos",
-"Remove {0}": "Quitar {0}"
+"Remove {0}": "Quitar {0}",
+"Reset button": "Botón Reiniciar",
+"Swipe between": "Deslizar entre",
+"Workout days.swipe": "Días",
+"Weeks": "Semanas",
+"Off": "No"
 },
 "de": {
 "{0} / {1} sets": "{0} / {1} Sätze",
@@ -1414,6 +1425,11 @@ var I18N={
 "{0} sets = {0} rows to log Seconds": "{0} Sätze = {0} Zeilen für Sekunden",
 "{0} sets = {0} rows to log Seconds and RIR": "{0} Sätze = {0} Zeilen für Sekunden und RIR",
 "Set {0} seconds": "Satz {0} Sekunden",
-"Remove {0}": "{0} entfernen"
+"Remove {0}": "{0} entfernen",
+"Reset button": "Zurücksetzen-Taste",
+"Swipe between": "Wischen zwischen",
+"Workout days.swipe": "Trainingstage",
+"Weeks": "Wochen",
+"Off": "Aus"
 }
 };

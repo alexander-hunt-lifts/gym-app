@@ -30,6 +30,7 @@ Settings → **App icon** lets you pick the background and barbell colors. Becau
 
 ## Handy gestures and sound
 
+- Swipe the workout page left or right to change workout day or week (Settings › Swipe between).
 - Drag any page to the right to go back. On Edit day and Edit exercise this saves your changes.
 - Swipe an exercise (Edit day) or a workout day (Settings › My program) to the left to show the bin.
 - Tap the exercise name in the rest bar to jump to that exercise, on its own day and week.

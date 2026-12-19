@@ -106,6 +106,8 @@ function fmtU(n){ return fmt(n).replace(".",DEC); }
 function mmss(s){ s=Math.max(0,Math.round(s)); return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
 function today(){ var d=new Date(); return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2); }
 function stamp(e){ if(!e.date) e.date=today(); }
+/* a week is marked when this day has at least one set ticked Done in it */
+function weekDone(w){ return itemsAt(S.ui.day,w).some(function(ex){ var e=S.logs[ex.id]&&S.logs[ex.id][w]; return !!(e&&e.sets&&e.sets.slice(0,ex.sets).some(function(x){ return x&&x.done; })); }); }
 function weekHasData(w){ return Object.keys(S.logs).some(function(id){ return hasData(S.logs[id][w]); }); }
 function modeAt(w){ var v=null; S.modes.forEach(function(m){ if(m.from<=w&&(!v||m.from>=v.from)) v=m; }); return v||{rir:true,range:true}; }
 function setMode(w,key,val){
@@ -128,13 +130,13 @@ function renderPicker(){
   $("editDayBtn").textContent=t("Edit {0}",m.name);
   var days=$("days"); days.textContent=""; days.className="days"+(DAYS.length>4?" many":""); days.style.setProperty("--n",Math.min(4,DAYS.length));
   DAYS.forEach(function(d){
-    var dot=h("i"); dot.style.background=d.color;
-    days.append(h("button",{class:"day",type:"button","aria-pressed":String(d.key===S.ui.day),onclick:function(){ S.ui.day=d.key; persist(); renderAll(); }},h("b",{text:d.name}),h("span",{},dot,wdU(d.dow))));
+    var bt=h("button",{class:"day",type:"button","aria-pressed":String(d.key===S.ui.day),onclick:function(){ S.ui.day=d.key; persist(); renderAll(); }},h("b",{text:d.name}),h("span",{text:wdU(d.dow)}));
+    bt.style.setProperty("--dc",d.color); days.append(bt);
   });
   if(DAYS.length>4){ var on=days.querySelector('[aria-pressed="true"]'); if(on) days.scrollLeft=Math.max(0,on.offsetLeft-days.clientWidth/2+on.offsetWidth/2); }
   var wk=$("weeks"); wk.textContent=""; var cur=null;
   blockWeeks(blockOf(w)).forEach(function(i){
-    var b=h("button",{class:"wk"+(weekHasData(i)?" has":""),type:"button","aria-pressed":String(i===w),"aria-label":t("Week {0}",i)+(DL[i]?", "+t("deload"):""),onclick:function(){ S.ui.week=i; persist(); renderAll(); }},String(i),h("small",{text:DL[i]?t("DL"):""}));
+    var b=h("button",{class:"wk"+(weekDone(i)?" has":""),type:"button","aria-pressed":String(i===w),"aria-label":t("Week {0}",i)+(DL[i]?", "+t("deload"):""),onclick:function(){ S.ui.week=i; persist(); renderAll(); }},String(i),h("small",{text:DL[i]?t("DL"):""}));
     if(i===w) cur=b; wk.append(b);
   });
   if(cur) wk.scrollLeft=Math.max(0,cur.offsetLeft-wk.clientWidth/2+cur.offsetWidth/2);
@@ -223,7 +225,7 @@ function setRow(ex,w,i,s,ref){
   var md=modeAt(w);
   return h("div",{class:"sr"+(md.rir?"":" norir")},h("span",{class:"sn",text:String(i+1)}),md.rir?null:h("span",{class:"lastrep",text:rs&&rs.reps!=null?String(rs.reps):"–"}),reps,md.rir?rir:null,done);
 }
-function renderWeeksDots(){ var b=$("weeks").children, s=(blockOf(S.ui.week)-1)*BLOCK; for(var i=0;i<b.length;i++){ b[i].classList.toggle("has",weekHasData(s+i+1)); } }
+function renderWeeksDots(){ var b=$("weeks").children, s=(blockOf(S.ui.week)-1)*BLOCK; for(var i=0;i<b.length;i++){ b[i].classList.toggle("has",weekDone(s+i+1)); } }
 $("editDayBtn").addEventListener("click",function(){ openDay(); });
 
 /* ---------- stopwatch (timestamps, survives sleep and app switching) ---------- */
@@ -239,9 +241,9 @@ function swDraw(){
     var hit=el>=sw.target;
     bar.classList.toggle("hit",hit);
     $("swTgt").textContent=hit?t(timer?"Extra rest · next set":"Rest done · next set"):t(sw.warm?"Warm-up rest {0}":"Rest {0}",mmss(sw.target));
-    $("swFill").style.width=Math.min(100,el/sw.target*100)+"%";
+    $("swFill").style.transform="scaleX("+Math.min(1,el/sw.target)+")";
     if(hit&&!sw.hit&&sw.running){ sw.hit=true; S.sw=sw; persist(); beep(); }
-  }else{ bar.classList.remove("hit"); $("swFill").style.width="0"; $("swTgt").textContent=t(sw.running?"Running":"Tap ✓ on a set"); }
+  }else{ bar.classList.remove("hit"); $("swFill").style.transform="scaleX(0)"; $("swTgt").textContent=t(sw.running?"Running":"Tap ✓ on a set"); }
   swButtons(sw);
 }
 /* rest bar buttons: words (Start, Pause, Resume, Reset) or icons, from Settings › Logging */
@@ -260,7 +262,13 @@ function swButtons(sw){
 }
 function svgEl(d,cls){ var ns="http://www.w3.org/2000/svg", v=document.createElementNS(ns,"svg"); v.setAttribute("viewBox","0 0 24 24"); v.setAttribute("aria-hidden","true"); if(cls) v.setAttribute("class",cls);
   d.split("|").forEach(function(x){ var p=document.createElementNS(ns,"path"); p.setAttribute("d",x); v.append(p); }); return v; }
-function swLoop(){ clearInterval(tick); tick=swState().running?setInterval(swDraw,250):null; }
+function swLoop(){ clearInterval(tick); tick=swState().running?setInterval(swDraw,250):null; fillLoop(); }
+/* the progress line moves every frame, not in 1/4 s steps */
+var fillRaf=0;
+function fillLoop(){ cancelAnimationFrame(fillRaf);
+  (function step(){ var sw=swState(); if(!sw.running||!sw.id||!sw.target) return;
+    $("swFill").style.transform="scaleX("+Math.min(1,elapsed(sw)/1000/sw.target)+")";
+    if(elapsed(sw)/1000<sw.target) fillRaf=requestAnimationFrame(step); })(); }
 function swStart(ex,warm){ S.sw={running:true,start:Date.now(),acc:0,id:ex.id,name:ex.name,day:S.ui.day,week:S.ui.week,warm:!!warm,target:warm?(ex.wrest!=null?ex.wrest:ex.rest):ex.rest,hit:false}; persist(); swLoop(); swDraw(); }
 $("swToggle").addEventListener("click",function(){ unlockAudio(); var sw=swState(); if(sw.running){ sw.acc=elapsed(sw); sw.running=false; } else { sw.start=Date.now(); sw.running=true; } S.sw=sw; persist(); swLoop(); swDraw(); });
 /* tap the exercise name in the rest bar: bring that exercise up, its top line just tucked under the folded header */
@@ -1376,9 +1384,11 @@ function settingsDraw(){ var x=""; var ic=iconCols(); $("rowIconImg").src=iconPN
   var md=modeAt(S.ui.week); $("swRir").checked=md.rir; $("swAwake").checked=S.prefs.awake!==false; $("swSound").checked=S.prefs.sound!==false; var snd=S.prefs.sound!==false; $("rowVol").hidden=!snd; $("rowSilent").hidden=!snd; $("swSilent").checked=S.prefs.silent!==false; $("silentSub").hidden=S.prefs.silent===false;
   var vv=S.prefs.vol!=null?S.prefs.vol:80; $("vol").value=vv; $("vol").style.setProperty("--v",((vv-5)/95*100)+"%");
   $("rowAwake").hidden=!("wakeLock" in navigator);
-  Array.prototype.forEach.call(document.querySelectorAll("#segClock button"),function(o){ o.setAttribute("aria-checked",String(o.dataset.v===S.prefs.clock)); });
+  Array.prototype.forEach.call(document.querySelectorAll("#segClock button"),function(o){ o.setAttribute("aria-checked",String(o.dataset.v===(S.prefs.clock||"stopwatch"))); });
   var w=S.ui.week;   Array.prototype.forEach.call(document.querySelectorAll("#segUnit button"),function(o){ o.setAttribute("aria-checked",String(o.dataset.v===unit())); });
   Array.prototype.forEach.call(document.querySelectorAll("#segGear button"),function(o){ o.setAttribute("aria-checked",String((o.dataset.v==="word")===(S.prefs.gear==="word"))); });
+  $("swRst").checked=S.prefs.reset!==false; $("sw").classList.toggle("noreset",S.prefs.reset===false);
+  Array.prototype.forEach.call(document.querySelectorAll("#segSwipe button"),function(o){ o.setAttribute("aria-checked",String(o.dataset.v===(S.prefs.swipe||"days"))); });
   Array.prototype.forEach.call(document.querySelectorAll("#segSwb button"),function(o){ o.setAttribute("aria-checked",String((o.dataset.v==="icons")===(S.prefs.swIcons===true))); }); }
 $("rowShare").addEventListener("click",function(){
   var url=location.origin+location.pathname.replace(/index\.html$/,"");
@@ -1398,6 +1408,56 @@ Array.prototype.forEach.call(document.querySelectorAll("#segGear button"),functi
 function gearMode(){ var hd=$("hdr"), on=S.prefs.gear==="word"; hd.classList.toggle("gword",on);
   if(on){ hd.style.setProperty("--gw",($("settingsBtn").offsetWidth+8)+"px"); }
   hdrMeasure(); }
+Array.prototype.forEach.call(document.querySelectorAll("#segSwipe button"),function(b){ b.addEventListener("click",function(){ S.prefs.swipe=b.dataset.v; persist(); settingsDraw(); }); });
+
+/* tapping a two-word switch anywhere flips it; the three-way one steps days → weeks → off → weeks → days … */
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest(".seg button"); if(!b) return;
+  var seg=b.parentNode, bs=[].slice.call(seg.querySelectorAll("button")), cur=bs.filter(function(x){ return x.getAttribute("aria-checked")==="true"; })[0];
+  if(!cur) return; var want=null, ci=bs.indexOf(cur);
+  if(seg.dataset.cycle&&bs.length>2){
+    var dir=+(seg.dataset.dir||1); if(ci+dir<0||ci+dir>=bs.length) dir=-dir;
+    want=bs[ci+dir]; seg.dataset.dir=dir;
+  } else if(bs.length===2&&b===cur) want=bs[1-ci];
+  if(want&&want!==b){ e.preventDefault(); e.stopPropagation(); want.click(); }
+},true);
+
+/* ---------- swipe the workout page left/right: next or previous day or week ---------- */
+var PG=null, pgEat=false;
+function pgNext(dir){ var mode=S.prefs.swipe||"days";
+  if(mode==="days"){ var i=DAYS.indexOf(meta(S.ui.day))+dir; return i>=0&&i<DAYS.length?{day:DAYS[i].key}:null; }
+  if(mode==="weeks"){ var w=S.ui.week+dir; return w>=1&&w<=maxWeek()?{week:w}:null; }
+  return null; }
+function pgSet(x,anim){ ["list","editDayBtn"].forEach(function(id){ var el=$(id); el.style.transition=anim?"transform .22s cubic-bezier(.2,.8,.2,1)":"none"; el.style.transform=x?"translateX("+x+"px)":""; }); }
+document.addEventListener("pointerdown",function(e){
+  PG=null; if(e.button||stack.length||IP||OPENROW||(S.prefs.swipe||"days")==="off") return;
+  if(!e.target.closest("#list")||e.target.closest("input,textarea,select,.seg")) return;
+  PG={x:e.clientX,y:e.clientY,pid:e.pointerId,drag:false,lx:e.clientX,lt:Date.now(),vx:0};
+},true);
+document.addEventListener("pointermove",function(e){
+  if(!PG||e.pointerId!==PG.pid) return;
+  var dx=e.clientX-PG.x, dy=e.clientY-PG.y;
+  if(!PG.drag){ if(Math.abs(dx)<10&&Math.abs(dy)<10) return; if(Math.abs(dy)*1.2>Math.abs(dx)){ PG=null; return; } PG.drag=true; }
+  var now=Date.now(); if(now>PG.lt){ PG.vx=(e.clientX-PG.lx)/(now-PG.lt); PG.lx=e.clientX; PG.lt=now; }
+  var to=pgNext(dx<0?1:-1); pgSet(to?dx:dx*0.3,false); e.preventDefault();
+},{passive:false});
+function pgEnd(e){
+  if(!PG||(e&&e.pointerId!==PG.pid)) return; var g=PG; PG=null; if(!g.drag) return;
+  pgEat=true; setTimeout(function(){ pgEat=false; },80);
+  var W=window.innerWidth, dx=e.clientX-g.x, dir=dx<0?1:-1, to=pgNext(dir);
+  var go=to&&e.type==="pointerup"&&(Math.abs(dx)>W*0.25||(Math.abs(g.vx)>0.45&&Math.abs(dx)>30));
+  if(!go){ pgSet(0,true); return; }
+  pgSet(-dir*W,true);
+  setTimeout(function(){
+    if(to.day) S.ui.day=to.day; if(to.week) S.ui.week=to.week; persist();
+    var y=window.scrollY, top=HDR&&HDR.H?Math.max(0,HDR.H-HDR.min):0; renderAll(); if(y>top) window.scrollTo(0,top);
+    pgSet(dir*W,false); void $("list").offsetWidth; pgSet(0,true);
+    setTimeout(function(){ pgSet(0,false); $("list").style.transition=""; $("editDayBtn").style.transition=""; },240);
+  },200);
+}
+document.addEventListener("pointerup",pgEnd,true); document.addEventListener("pointercancel",pgEnd,true);
+document.addEventListener("click",function(e){ if(pgEat){ e.preventDefault(); e.stopPropagation(); } },true);
+$("swRst").addEventListener("change",function(){ S.prefs.reset=this.checked; persist(); settingsDraw(); });
 $("swSound").addEventListener("change",function(){ S.prefs.sound=this.checked; persist(); settingsDraw(); if(this.checked){ unlockAudio(); beep(); } });
 $("vol").addEventListener("input",function(){ S.prefs.vol=+this.value; this.style.setProperty("--v",((this.value-5)/95*100)+"%"); });
 $("vol").addEventListener("change",function(){ S.prefs.vol=+this.value; persist(); unlockAudio(); beep(true); });

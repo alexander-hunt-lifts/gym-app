@@ -36,21 +36,20 @@ h1{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;margi
 .days{display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:7px;margin:14px 0 8px}
 .days.many{display:flex;overflow-x:auto;margin-left:-16px;margin-right:-16px;padding:0 16px;scrollbar-width:none}.days.many::-webkit-scrollbar{display:none}.days.many .day{flex:0 0 84px}
 .day{min-height:54px;border-radius:6px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 2px}
-.day b{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.05}
+.day b{font-family:var(--display);font-weight:700;font-size:18px;line-height:1.05;position:relative;padding-bottom:6px}
+.day b::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:2px;background:var(--dc,var(--muted))}
+.day[aria-pressed="true"] b::after{background:var(--on)}
 .day span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px}
 .day span i{width:7px;height:7px;border-radius:50%;display:inline-block}
 .day[aria-pressed="true"]{background:var(--day);border-color:var(--day);color:var(--on)}
 .day[aria-pressed="true"] span{color:var(--on);opacity:.85}
-.day[aria-pressed="true"] span i{background:var(--on)!important}
 .weeks{display:flex;gap:7px;overflow-x:auto;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none}
 .weeks::-webkit-scrollbar{display:none}
 .wk{flex:0 0 46px;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font-family:var(--display);font-weight:600;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .wk small{font-family:var(--body);font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.05em;margin-top:2px}
-.wk.has::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink);opacity:.7;margin-top:3px}
-.wk.has small{display:none}
-.wk[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
-.wk[aria-pressed="true"] small{color:var(--bg)}
-.wk[aria-pressed="true"].has::after{background:var(--bg)}
+.wk.has{background:#24272c;border-color:#33373d}
+.wk[aria-pressed="true"]{background:var(--day);border-color:var(--day);color:var(--on)}
+.wk[aria-pressed="true"] small{color:var(--on);opacity:.85}
 .prog{display:flex;align-items:center;gap:10px;margin:8px 0 14px;font-family:var(--display);font-weight:600;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .track{flex:1;height:6px;border-radius:3px;background:var(--soft);overflow:hidden}
 .track i{display:block;height:100%;width:0;background:var(--ink);opacity:.85;transition:width .2s}
@@ -85,7 +84,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7;font-weig
 /* stopwatch */
 .sw{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px max(10px, calc(var(--sab) - 18px));transition:background .2s}
 .sw-in{max-width:528px;margin:0 auto;display:flex;align-items:center;gap:8px}
-.sw-fill{position:absolute;left:0;top:-1px;height:3px;width:0;background:var(--ink)}
+.sw-fill{position:absolute;left:0;right:0;top:-1px;height:3px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
 .sw-time{font-family:var(--display);font-weight:700;font-size:42px;line-height:1;min-width:74px;font-variant-numeric:tabular-nums}
 .sw-info{flex:1;min-width:0;display:flex;flex-direction:column}
 .sw-info b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -139,7 +138,8 @@ textarea.in{min-height:110px;padding:10px;font-size:13px;font-family:ui-monospac
 .nolines .done{border-color:transparent;background:var(--soft)}
 .nolines .done[aria-pressed="true"]{background:var(--day)}
 .nolines .day,.nolines .wk{border-color:transparent;background:var(--surface)}
-.nolines .wk[aria-pressed="true"]{background:var(--ink)}
+.nolines .wk[aria-pressed="true"]{background:var(--day)}
+.nolines .wk.has:not([aria-pressed="true"]){background:#24272c}
 .nolines .day[aria-pressed="true"]{background:var(--day)}
 
 .hdr{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--bg);overflow:hidden;--p:0;--q:0}
@@ -537,3 +537,13 @@ button.in.val.wv{min-height:54px;font-family:var(--display);font-size:26px;font-
 .view{touch-action:pan-y}
 .view.bk{box-shadow:-10px 0 30px rgba(0,0,0,.55)}
 .swr,.view.bk{-webkit-user-select:none;user-select:none}
+
+/* rest bar without Reset: Start takes the room */
+.sw.noreset #swReset{display:none}
+.sw.noreset #swToggle,.sw.noreset #swToggle.ic{min-width:128px;width:auto;padding:0 16px}
+
+/* swipe the workout page between days or weeks */
+main{overflow-x:clip}
+#list{touch-action:pan-y}
+#list.mv,#editDayBtn.mv{will-change:transform}
+.swr:has(.drag) .swbin,.swr.anim .swbin{visibility:hidden}
