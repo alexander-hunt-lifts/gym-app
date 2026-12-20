@@ -1,0 +1,9 @@
+Hunt
+Copyright (c) 2026 Alessandro. All rights reserved.
+
+Personal use only. You may not copy, modify, publish, redistribute or sell
+this app or any part of its code, design or content without the author's
+written permission.
+
+The fonts included with the app are by their own authors and are used under
+the SIL Open Font License 1.1 (see the LICENSE-*.txt files).

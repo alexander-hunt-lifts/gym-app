@@ -2,7 +2,8 @@
 var I18N={
 "en": {
 "Done.col": "Done",
-"Workout days.swipe": "Workout days",
+"Workout days.swipe": "Workouts",
+"Swipe between": "Swipe",
 "Reps.seg": "Reps",
 "Sec.col": "Sec",
 "wd:Mon": "Mon",
@@ -460,7 +461,7 @@ var I18N={
 "Timer volume": "Volume del timer",
 "Play on silent": "Suona in silenzioso",
 "Music from other apps pauses for the beep": "La musica di altre app si ferma per il bip",
-"Settings button": "Pulsante Impostazioni",
+"Settings button": "Tasto Impostazioni",
 "Icon": "Icona",
 "Word": "Parola",
 "Count": "Conteggio",
@@ -480,11 +481,17 @@ var I18N={
 "{0} sets = {0} rows to log Seconds and RIR": "{0} serie = {0} righe per registrare secondi e RIR",
 "Set {0} seconds": "Serie {0} secondi",
 "Remove {0}": "Rimuovi {0}",
-"Reset button": "Pulsante Reimposta",
-"Swipe between": "Scorri tra",
-"Workout days.swipe": "Giorni",
+"Reset button": "Tasto Reimposta",
+"Swipe between": "Scorri",
+"Workout days.swipe": "Allenamenti",
 "Weeks": "Settimane",
-"Off": "No"
+"Off": "No",
+"Font": "Carattere",
+"Titles and numbers use the narrow style of each font; words and notes use the regular one.": "Titoli e numeri usano la versione stretta di ogni carattere; parole e note quella normale.",
+"Credits": "Crediti",
+"All rights reserved. Personal use only, do not copy or redistribute.": "Tutti i diritti riservati. Solo per uso personale, non copiare né ridistribuire.",
+"Fonts": "Caratteri",
+"Each font is used under the SIL Open Font License 1.1.": "Ogni carattere è usato secondo la SIL Open Font License 1.1."
 },
 "es": {
 "{0} / {1} sets": "{0} / {1} series",
@@ -957,7 +964,13 @@ var I18N={
 "Swipe between": "Deslizar entre",
 "Workout days.swipe": "Días",
 "Weeks": "Semanas",
-"Off": "No"
+"Off": "No",
+"Font": "Fuente",
+"Titles and numbers use the narrow style of each font; words and notes use the regular one.": "Los títulos y números usan la versión estrecha de cada fuente; las palabras y notas, la normal.",
+"Credits": "Créditos",
+"All rights reserved. Personal use only, do not copy or redistribute.": "Todos los derechos reservados. Solo para uso personal, no copiar ni redistribuir.",
+"Fonts": "Fuentes",
+"Each font is used under the SIL Open Font License 1.1.": "Cada fuente se usa bajo la SIL Open Font License 1.1."
 },
 "de": {
 "{0} / {1} sets": "{0} / {1} Sätze",
@@ -1427,9 +1440,15 @@ var I18N={
 "Set {0} seconds": "Satz {0} Sekunden",
 "Remove {0}": "{0} entfernen",
 "Reset button": "Zurücksetzen-Taste",
-"Swipe between": "Wischen zwischen",
+"Swipe between": "Wischen",
 "Workout days.swipe": "Trainingstage",
 "Weeks": "Wochen",
-"Off": "Aus"
+"Off": "Aus",
+"Font": "Schrift",
+"Titles and numbers use the narrow style of each font; words and notes use the regular one.": "Titel und Zahlen nutzen die schmale Variante jeder Schrift, Wörter und Notizen die normale.",
+"Credits": "Credits",
+"All rights reserved. Personal use only, do not copy or redistribute.": "Alle Rechte vorbehalten. Nur zur persönlichen Nutzung, nicht kopieren oder weitergeben.",
+"Fonts": "Schriften",
+"Each font is used under the SIL Open Font License 1.1.": "Jede Schrift wird unter der SIL Open Font License 1.1 verwendet."
 }
 };

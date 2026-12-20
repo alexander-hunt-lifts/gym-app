@@ -30,6 +30,7 @@ Settings → **App icon** lets you pick the background and barbell colors. Becau
 
 ## Handy gestures and sound
 
+- Settings › Font offers six font pairs (titles and numbers + words). They are all stored with the app, so they work offline.
 - Swipe the workout page left or right to change workout day or week (Settings › Swipe between).
 - Drag any page to the right to go back. On Edit day and Edit exercise this saves your changes.
 - Swipe an exercise (Edit day) or a workout day (Settings › My program) to the left to show the bin.

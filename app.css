@@ -4,6 +4,25 @@
 @font-face{font-family:'Saira Condensed';font-weight:700;font-display:swap;src:url(saira-condensed-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Sans';font-weight:400;font-display:swap;src:url(ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
 @font-face{font-family:'IBM Plex Sans';font-weight:600;font-display:swap;src:url(ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+/* Settings › Font: loaded only when chosen */
+@font-face{font-family:'IBM Plex Sans Condensed';font-weight:600;font-display:swap;src:url(ibm-plex-sans-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans Condensed';font-weight:700;font-display:swap;src:url(ibm-plex-sans-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto';font-weight:400;font-display:swap;src:url(roboto-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto';font-weight:600;font-display:swap;src:url(roboto-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto Condensed';font-weight:600;font-display:swap;src:url(roboto-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Roboto Condensed';font-weight:700;font-display:swap;src:url(roboto-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-weight:400;font-display:swap;src:url(fira-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans';font-weight:600;font-display:swap;src:url(fira-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans Condensed';font-weight:600;font-display:swap;src:url(fira-sans-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Fira Sans Condensed';font-weight:700;font-display:swap;src:url(fira-sans-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:600;font-display:swap;src:url(barlow-condensed-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:700;font-display:swap;src:url(barlow-condensed-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:400;font-display:swap;src:url(archivo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo';font-weight:600;font-display:swap;src:url(archivo-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-weight:600;font-display:swap;src:url(archivo-narrow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Archivo Narrow';font-weight:700;font-display:swap;src:url(archivo-narrow-latin-700-normal.woff2) format('woff2')}
 :root{
   --bg:#0d0e10; --surface:#16181b; --field:#111215; --line:#2a2d32; --soft:#22252a;
   --ink:#efebe4; --muted:#9a978f; --danger:#e07a72;
@@ -47,7 +66,7 @@ h1{font-family:var(--display);font-weight:700;font-size:40px;line-height:1;margi
 .weeks::-webkit-scrollbar{display:none}
 .wk{flex:0 0 46px;height:44px;border-radius:6px;border:1px solid var(--line);background:var(--surface);font-family:var(--display);font-weight:600;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
 .wk small{font-family:var(--body);font-size:9px;font-weight:700;color:var(--muted);letter-spacing:.05em;margin-top:2px}
-.wk.has{background:#24272c;border-color:#33373d}
+.wk.has{background:#2c3036;border-color:#3b4047}
 .wk[aria-pressed="true"]{background:var(--day);border-color:var(--day);color:var(--on)}
 .wk[aria-pressed="true"] small{color:var(--on);opacity:.85}
 .prog{display:flex;align-items:center;gap:10px;margin:8px 0 14px;font-family:var(--display);font-weight:600;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -78,7 +97,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7;font-weig
 .ref{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
 .done{width:46px;height:46px;border-radius:6px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
 .done svg{width:22px;height:22px;stroke-width:3}
-.done[aria-pressed="true"]{background:var(--day);border-color:var(--on);color:var(--on)}
+.done[aria-pressed="true"]{background:var(--day);border-color:var(--day);color:var(--on)}
 .editday{margin:18px 0 8px;width:100%}
 
 /* stopwatch */
@@ -117,7 +136,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.7;font-weig
 .li .t b{display:block;font-family:var(--display);font-size:19px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
 .li .t span{font-size:13px;color:var(--muted)}
 .handle{width:44px;height:44px;display:grid;place-items:center;color:var(--muted);touch-action:none;border-radius:6px}
-.li.drag{z-index:3;border-color:var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.li.drag{z-index:3;border-color:var(--ink);box-shadow:0 14px 30px rgba(0,0,0,.55)}
 .li.anim{transition:transform .15s ease}
 .add{width:100%;border:1px dashed var(--muted);border-radius:6px;min-height:50px;font-weight:600;margin-top:4px}
 .sec{margin:22px 0 6px;font-family:var(--display);font-weight:700;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
@@ -139,7 +158,7 @@ textarea.in{min-height:110px;padding:10px;font-size:13px;font-family:ui-monospac
 .nolines .done[aria-pressed="true"]{background:var(--day)}
 .nolines .day,.nolines .wk{border-color:transparent;background:var(--surface)}
 .nolines .wk[aria-pressed="true"]{background:var(--day)}
-.nolines .wk.has:not([aria-pressed="true"]){background:#24272c}
+.nolines .wk.has:not([aria-pressed="true"]){background:#2c3036}
 .nolines .day[aria-pressed="true"]{background:var(--day)}
 
 .hdr{position:fixed;top:0;left:0;right:0;z-index:30;background:var(--bg);overflow:hidden;--p:0;--q:0}
@@ -471,7 +490,16 @@ textarea.exnote{min-height:52px;font-family:var(--body);font-size:16px;line-heig
 .row:has(.seg) .rl{min-width:max-content}
 .row:has(.seg) .seg{margin-left:auto}
 /* rest time reached: the bar takes the day's color, the buttons go back to the bar's usual graphite */
-.sw.hit .btn,.sw.hit .btn.fill{background:var(--surface);border-color:var(--surface);color:var(--ink)}
+/* rest bar buttons: Start/Resume solid, Pause hollow, Reset graphite; when paused the time and line dim */
+.sw.run #swToggle{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.sw.run #swToggle{border-color:color-mix(in srgb,var(--day),#F2EDE3 38%);color:color-mix(in srgb,var(--day),#F2EDE3 72%)}
+.sw.paused .sw-time{color:var(--muted)}
+.sw.paused .sw-fill{background:#5a5853}
+.sw.hit #swReset{background:var(--surface);border-color:var(--surface);color:var(--ink)}
+.sw.hit #swToggle{background:var(--on);border-color:var(--on);color:var(--day)}
+.sw.hit.run #swToggle{background:transparent;border:1.5px solid rgba(242,237,227,.6);border-color:color-mix(in srgb,var(--on) 60%,transparent);color:var(--on)}
+.sw.hit.paused .sw-time{color:color-mix(in srgb,var(--on) 55%,transparent)}
+.sw.hit.paused .sw-fill{background:color-mix(in srgb,var(--on) 40%,transparent)}
 
 /* app icon picker */
 .rvicon{width:29px;height:29px;border-radius:7px;margin-left:auto;margin-right:4px}
@@ -526,9 +554,13 @@ button.in.val.wv{min-height:54px;font-family:var(--display);font-size:26px;font-
 .swr:has(.drag){overflow:visible;z-index:3}
 .swbin{position:absolute;top:0;right:0;bottom:0;width:60px;display:grid;place-items:center;background:#2a1517;border-radius:0 6px 6px 0}
 .swbin svg{width:24px;height:24px;fill:none;stroke:#ff453a;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#daysList{background:transparent;overflow:visible}
 #daysList .swr{margin:0;border-radius:0}
+#daysList>:first-child{border-radius:10px 10px 0 0}
+#daysList>:last-child{border-radius:0 0 10px 10px}
+#daysList>:only-child{border-radius:10px}
 #daysList .swbin{border-radius:0;background:#2a1517}
-#daysList .swr>.row{background:#1c1c1e}
+#daysList .row{background:#1c1c1e}
 #daysList .swr+.swr>.row::before{content:"";position:absolute;top:0;left:88px;right:0;border-top:.5px solid #38383a}
 .li .chv{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:#6b6a66;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;margin-right:2px}
 .as-b.danger{color:#ff453a}
@@ -543,7 +575,61 @@ button.in.val.wv{min-height:54px;font-family:var(--display);font-size:26px;font-
 .sw.noreset #swToggle,.sw.noreset #swToggle.ic{min-width:128px;width:auto;padding:0 16px}
 
 /* swipe the workout page between days or weeks */
-main{overflow-x:clip}
-#list{touch-action:pan-y}
+main{overflow-x:clip;position:relative}
+.pg-ghost{position:absolute;overflow:hidden;pointer-events:none}
+main{touch-action:pan-y}
 #list.mv,#editDayBtn.mv{will-change:transform}
 .swr:has(.drag) .swbin,.swr.anim .swbin{visibility:hidden}
+
+/* reorder: lift, follow, glide home */
+.li.drag,.dayrow.drag{scale:1.03;transition:scale .15s ease,box-shadow .15s ease;position:relative;z-index:5}
+.dayrow.drag{border-radius:10px;background:#2c2c2e;box-shadow:0 14px 30px rgba(0,0,0,.6)}
+.dayrow.drag::before{display:none}
+.li.drop,.dayrow.drop{transition:transform .19s cubic-bezier(.2,.8,.2,1),scale .19s ease;scale:1;position:relative;z-index:5}
+.swr.anim{transition:transform .2s cubic-bezier(.2,.8,.2,1)}
+.swr:has(.drop){overflow:visible;z-index:3}
+.swr:has(.drop) .swbin{visibility:hidden}
+
+/* strip morph while swiping */
+.days,.weeks{position:relative}
+.day b,.day span,.wk .n,.wk small{position:relative;z-index:2}
+.mxfill{position:absolute;z-index:1;pointer-events:none;display:block}
+.mxline{position:absolute;left:0;top:0;z-index:3;pointer-events:none;display:block;overflow:visible}
+.mxline path{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.days.mx .day.mxa span{opacity:0!important;transition:none}
+.days.mx .day[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.days.mx .day[aria-pressed="true"] span{color:var(--muted);opacity:1}
+.days.mx .day.mxa b::after{background:var(--dc);clip-path:inset(0 var(--ur,0px) 0 var(--ul,0px) round 2px)}
+.weeks.mx .wk[aria-pressed="true"]{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.weeks.mx .wk.has[aria-pressed="true"]{background:#2c3036;border-color:#3b4047}
+.weeks.mx .wk[aria-pressed="true"] small{color:var(--muted);opacity:1}
+
+/* font picker rows show each font */
+.fontrow .rl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fontrow .fd{font-size:24px;font-weight:700;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+.fontrow .fb{font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Settings: the title folds into a banner in the same place as the workout page's */
+.navbar.bnav{display:block;min-height:0;padding:calc(8px + var(--st)) 16px 8px;--q:0}
+.sbar{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:flex-end;min-height:52px;border-radius:6px;padding:0 4px 0 14px}
+.sbar::before{content:"";position:absolute;inset:0;border-radius:6px;background:#121214;opacity:var(--q);z-index:-1}
+.sbt{position:absolute;left:84px;right:84px;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--display);font-weight:700;font-size:21px;line-height:1;text-transform:uppercase;letter-spacing:.02em;opacity:var(--q);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+#setView .ltitle{margin-top:0}
+/* Credits */
+.crow{padding:12px 14px}
+.ctext{display:flex;flex-direction:column;gap:3px}
+.ctext b{font-size:17px;font-weight:600}
+.ctext small{font-size:13px;color:#8d8a84;line-height:1.35}
+.fline{display:flex;flex-direction:column;gap:1px;padding:10px 14px}
+.fline b{font-size:17px;font-weight:600}
+.fline span{font-size:13px;color:#8d8a84}
+.row.fline{align-items:flex-start;text-align:left}
+.row.fline+.row.fline::before{left:14px!important}
+
+/* content sliding under a settings top bar keeps rounded top corners */
+.view.ios .navbar::after{content:"";position:absolute;left:16px;right:16px;top:100%;height:10px;pointer-events:none;
+  background:radial-gradient(circle at 10px 10px,transparent 9.5px,#000 10px) left top/10px 10px no-repeat,radial-gradient(circle at 0 10px,transparent 9.5px,#000 10px) right top/10px 10px no-repeat}
+.view.ios .navbar.bnav::after{opacity:var(--q)}
+/* no text selection outside the boxes you type in */
+html{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
