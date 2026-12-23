@@ -9,7 +9,7 @@ Hunt is a workout logger for iPhone. It runs from the Home Screen, works offline
 
 On first launch Hunt shows a short guide and four empty days. Two ways to fill them:
 - **Let Hunt draft a program:** Settings (the gear) → **Programs** → **New program** → **Build for me**. Answer a few questions, check the preview, then tap **Create program**.
-- **Build it yourself:** pick a day, tap **Edit** at the bottom of the list, then **+ Add exercise** to choose from the library of 124 exercises (each with a how-to), or add your own.
+- **Build it yourself:** pick a day, tap **Edit** at the bottom of the list, then **+ Add exercise** to choose from the library of 200 exercises (each with a how-to, many with a note from a study), or add your own.
 
 Hunt is in English, Italian, Spanish and German. It follows the iPhone's language, and you can change it in Settings.
 
@@ -31,12 +31,15 @@ Settings → **App icon** lets you pick the background and logo colors. Because 
 ## Training help
 
 - **Wheels:** tap Kg, Reps or RIR, scroll, then tap anywhere outside to save. **Type** opens the keypad, **Cancel** leaves everything as it was.
+- **Compact exercises:** the workout page is a list of banners: name, sets × reps and rest on the left, weight and reps on the right (grey = suggested, white = yours). Tap one to open it, tap its name to close it. When its last set is done it closes and the next exercise with open sets opens. Settings › Compact exercises turns it off and shows every exercise in full.
 - **Rest clock:** saving Reps and RIR ticks the set and starts the rest. Same numbers as last time? Just tap ✓.
-- **End workout:** once every set of the day is ticked, this button replaces Pause and Reset. It stops the clock and stores the end time, so Workout Length in the analysis is exact. If you tap it more than 10 minutes after the last set, Hunt asks when you finished. If you don't tap it, the last tick counts.
-- **Done in order:** sets go from the first to the last inside an exercise, and you can start with any exercise. If you leave one unfinished, Hunt tells you how many sets are left and asks before moving on, once per exercise. Settings › Done in order turns this off.
-- **Grey numbers:** tick Done on a set you did as suggested and the grey numbers become yours. Settings › Box suggestion chooses what they show: last time, or what to aim for next (more weight once every set reaches the top of the range, otherwise one more rep).
+- **End workout:** once every set of the day is ticked, this button replaces Pause and Reset. It stops the clock and stores the end time, so Workout Length in the analysis is exact. A warm-up ticked just before the first set is part of the time. If you tap it more than 10 minutes after the last set, Hunt asks when you finished. If you don't tap it, the last tick counts.
+- **Sets in order:** sets go from the first to the last inside an exercise, and you can start with any exercise. If you leave one unfinished, Hunt tells you how many sets are left and asks before moving on, once per exercise.
+- **Grey numbers:** tick Done on a set you did as suggested and the grey numbers become yours. Settings › Box suggestion chooses what they show: last time (**Last**), or what to aim for next (**Next**) (more weight once every set reaches the top of the range, otherwise one more rep).
+- **Assisted machines:** for assisted pull-ups and dips type the help in Kg. The analysis knows that less help means stronger.
 - **Dumbbells:** Settings › Dumbbell weight says whether you type one dumbbell or both together. The analysis always counts both.
-- **Warm-ups:** in Edit exercise choose Off, Automatic or My own. Automatic works out weights and reps from your Kg and follows it every week.
+- **Warm-up routines:** 15 ready-made ones, 2 to 7 minutes long. Tap **Add a warm-up** at the bottom of a day, or **Edit** the day, and pick one: the first in the list fits what the day trains. It sits on top of the day with a tick for every move; tap a move to see how it is done, **Why these moves** for the reason and the study behind it. It never counts as a set. The program builder adds one to each day when you choose Warm-up.
+- **Warm-up sets:** in Edit exercise choose Off, Automatic or My own. Automatic works out weights and reps from your Kg and follows it every week.
 - **Dictate:** say name, sets, reps, rest and weight in any order, in English, Italian, Spanish or German. Say "next" before the next exercise.
 - **Graphs and Analysis** (in Settings): strength, sets per muscle, habits, body data and what to change. Before you have enough data you can open an example.
   - Every graph is a widget. Tap one for its own page, with the explanation and the numbers for each exercise or muscle.

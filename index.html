@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Hunt</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0d0e10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -66,11 +66,11 @@
         <span class="seg" id="segClock" role="radiogroup" aria-label="Rest clock"><button type="button" role="radio" aria-checked="true" data-v="stopwatch">Stopwatch</button><button type="button" role="radio" aria-checked="false" data-v="timer">Timer</button></span></div>
       <div class="row"><span class="ico" style="background:#3d434b"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16v10H4z"/><path d="M8 11v2"/><path d="M12 11v2"/><path d="M16 11v2"/></svg></span><span class="rl">Rest bar buttons</span>
         <span class="seg" id="segSwb" role="radiogroup" aria-label="Rest bar buttons"><button type="button" role="radio" aria-checked="true" data-v="words">Words</button><button type="button" role="radio" aria-checked="false" data-v="icons">Icons</button></span></div>
-      <div class="row wrapseg"><span class="ico" style="background:#3a4a5e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12"/><path d="M12 6l6 6-6 6"/><path d="M21 5v14"/></svg></span><span class="rl">Box suggestion</span>
-        <span class="seg" id="segNext" role="radiogroup" aria-label="Box suggestion"><button type="button" role="radio" aria-checked="true" data-v="last">Last time</button><button type="button" role="radio" aria-checked="false" data-v="next">Next time</button></span></div>
+      <div class="row"><span class="ico" style="background:#3a4a5e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12"/><path d="M12 6l6 6-6 6"/><path d="M21 5v14"/></svg></span><span class="rl">Box suggestion</span>
+        <span class="seg" id="segNext" role="radiogroup" aria-label="Box suggestion"><button type="button" role="radio" aria-checked="true" data-v="last" aria-label="Last time">Last.box</button><button type="button" role="radio" aria-checked="false" data-v="next" aria-label="Next time">Next.box</button></span></div>
       <div class="row wrapseg"><span class="ico" style="background:#3a4a5e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10"/><path d="M3 10v4"/><path d="M18 7v10"/><path d="M21 10v4"/><path d="M6 12h12"/></svg></span><span class="rl">Dumbbell weight<small class="sub">What you type: one dumbbell or both together</small></span>
         <span class="seg" id="segDb" role="radiogroup" aria-label="Dumbbell weight"><button type="button" role="radio" aria-checked="true" data-v="one">One</button><button type="button" role="radio" aria-checked="false" data-v="pair">Both</button></span></div>
-      <label class="row" for="swOrder"><span class="ico" style="background:#5e6243"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5l1.7 1.7L9 5"/><path d="M13 7h7"/><path d="M4 16.5l1.7 1.7L9 15"/><path d="M13 17h7"/></svg></span><span class="rl">Done in order<small class="sub">Sets from first to last, exercises as you like</small></span><input type="checkbox" role="switch" class="swt" id="swOrder" checked></label>
+      <label class="row" for="swCompact"><span class="ico" style="background:#5e6243"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="5.6" rx="1.6"/><rect x="4" y="13.6" width="16" height="5.6" rx="1.6"/></svg></span><span class="rl">Compact exercises</span><input type="checkbox" role="switch" class="swt" id="swCompact" checked></label>
       <label class="row" for="swRst"><span class="ico" style="background:#3d5a4a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></span><span class="rl">Reset button</span><input type="checkbox" role="switch" class="swt" id="swRst" checked></label>
       <label class="row" for="swSound"><span class="ico" style="background:#5c4a36"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><span class="rl">Timer sound</span><input type="checkbox" role="switch" class="swt" id="swSound" checked></label>
       <div class="row" id="rowVol"><span class="ico" style="background:#5c4a36"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/></svg></span><span class="rl rvol">Volume</span><input type="range" class="vol" id="vol" min="5" max="100" step="5" value="80" aria-label="Timer volume"></div>
@@ -91,7 +91,7 @@
     <div class="grp"><a class="row" id="fbWa" target="_blank" rel="noopener"><span class="ico" style="background:#3d5a4a"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9 10.5h6"/><path d="M9 13.5h4"/></svg></span><span class="rl">WhatsApp</span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="row" id="fbIg" target="_blank" rel="noopener"><span class="ico" style="background:#7a4a5c"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.6 7.4h.01"/></svg></span><span class="rl">Instagram</span><span class="rv" id="fbIgVal"></span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a><a class="row" id="fbTel" target="_blank" rel="noopener"><span class="ico" style="background:#3a4a5e"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h3l1.5 4-2 1.5a11 11 0 0 0 5 5l1.5-2 4 1.5v3a2 2 0 0 1-2 2A15 15 0 0 1 4 6a2 2 0 0 1 2-2z"/></svg></span><span class="rl">Call</span><svg class="chv" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
     <div class="grp-f">Something wrong, unclear or missing? Write to me, with a screenshot if you can.</div></div>
     <div class="wm" aria-hidden="true"><svg class="hm" viewBox="204 226 616 572" aria-hidden="true"><path d="M300 226h140v238h144V226h140v572H584V560H440v238H300z"/><rect x="204" y="346" width="68" height="332" rx="10"/><rect x="752" y="346" width="68" height="332" rx="10"/></svg><span>UNT</span></div>
-    <div class="ver">Hunt 2.8</div>
+    <div class="ver">Hunt 3.0</div>
   </div>
 </div>
 
@@ -308,6 +308,7 @@
   <div class="wrap">
     <div class="vtop"><button class="btn ghost" type="button" id="dayCancel">Cancel</button><h2 id="dayViewTitle">Edit Upper A</h2><button class="btn fill" type="button" id="daySave">Save</button></div>
     <p class="hint" id="dayHint">Tap an exercise to change it. Drag the handle to reorder.</p>
+    <button class="li daywarm" type="button" id="dayWarm"></button>
     <div id="dayList"></div>
     <div class="addrow"><button class="add" type="button" id="dayAdd">+ Add exercise</button><button class="add dict" type="button" id="dayDictate"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3z"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg>Dictate</button></div>
   </div>
@@ -371,9 +372,28 @@
 </div>
 
 
+<div class="view" id="wuView" role="dialog" aria-modal="true" aria-labelledby="wuvTitle">
+  <div class="wrap">
+    <div class="vtop"><button class="btn ghost" type="button" id="wuvBack">Cancel</button><h2 id="wuvTitle">Warm-up</h2><span style="min-width:72px"></span></div>
+    <p class="hint" id="wuvHint"></p>
+    <div id="wuvList"></div>
+  </div>
+</div>
+<div class="view" id="wrView" role="dialog" aria-modal="true" aria-labelledby="wrName">
+  <div class="wrap">
+    <div class="vtop"><button class="btn ghost" type="button" id="wrBack"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Warm-up</button><span></span></div>
+    <h1 class="lcname" id="wrName"></h1>
+    <div class="cmus" id="wrSub"></div>
+    <div class="csug" id="wrMeta"></div>
+    <div id="wrBody"></div>
+    <button class="btn fill gold wruse" type="button" id="wrUse"></button>
+  </div>
+</div>
+
+
 <div class="view" id="cardView" role="dialog" aria-modal="true" aria-labelledby="cardName">
   <div class="wrap">
-    <div class="vtop"><button class="btn ghost" type="button" id="cardBack"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Library</button><span></span></div>
+    <div class="vtop"><button class="btn ghost" type="button" id="cardBack"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span id="cardBackLbl">Library</span></button><span></span></div>
     <h1 class="lcname" id="cardName"></h1>
     <div class="ctags" id="cardTags"></div>
     <div class="cmus" id="cardMus"></div>
@@ -490,6 +510,7 @@
 <script src="bodymap.js"></script>
 <script src="builder.js"></script>
 <script src="muscles.js"></script>
+<script src="warmups.js"></script>
 <script src="coach.js"></script>
 <script src="charts.js"></script>
 <script src="metrics.js"></script>
