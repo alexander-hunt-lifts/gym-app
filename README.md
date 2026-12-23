@@ -26,7 +26,26 @@ Do these steps on a computer, because iPhone Safari can't upload folders to GitH
 3. The Home Screen icon only updates when the app is added again: delete the icon and repeat the install steps. Deleting the icon also deletes the data on that iPhone, so save a backup first.
 
 ## Icon colors
-Settings → **App icon** lets you pick the background and barbell colors. Because iOS reads the icon only when the app is added, the screen walks you through it: save a backup, copy the icon link and open it in Safari, Add to Home Screen, restore the backup in the new icon, then delete the old one.
+Settings → **App icon** lets you pick the background and logo colors. Because iOS reads the icon only when the app is added, the screen walks you through it: save a backup, copy the icon link and open it in Safari, Add to Home Screen, restore the backup in the new icon, then delete the old one.
+
+## Training help
+
+- **Wheels:** tap Kg, Reps or RIR, scroll, then tap anywhere outside to save. **Type** opens the keypad, **Cancel** leaves everything as it was.
+- **Rest clock:** saving Reps and RIR ticks the set and starts the rest. Same numbers as last time? Just tap ✓.
+- **Done in order:** sets go from the first to the last inside an exercise, and you can start with any exercise. If you leave one unfinished, Hunt tells you how many sets are left and asks before moving on, once per exercise. Settings › Done in order turns this off.
+- **Grey numbers:** tick Done on a set you did as suggested and the grey numbers become yours. Settings › Box suggestion chooses what they show: last time, or what to aim for next (more weight once every set reaches the top of the range, otherwise one more rep).
+- **Dumbbells:** Settings › Dumbbell weight says whether you type one dumbbell or both together. The analysis always counts both.
+- **Warm-ups:** in Edit exercise choose Off, Automatic or My own. Automatic works out weights and reps from your Kg and follows it every week.
+- **Dictate:** say name, sets, reps, rest and weight in any order, in English, Italian, Spanish or German. Say "next" before the next exercise.
+- **Graphs and Analysis** (in Settings): strength, sets per muscle, habits, body data and what to change. Before you have enough data you can open an example.
+  - Every graph is a widget. Tap one for its own page, with the explanation and the numbers for each exercise or muscle.
+  - Hold a widget, or tap **Edit**, to arrange the page: drag to move, − to remove, tap for the size (small, medium, large), what it shows and its page. **Add** opens the list of all indicators, and **Back to the preset** undoes everything on that page.
+  - **Body** takes weight, body fat, lean mass and tape measures, with a left and a right side for arms and legs. Leave body fat empty and Hunt estimates it from neck, waist, height and sex.
+
+## Colors
+
+- Day colors come in a classic and a bright set (Settings › My program › a day › Color).
+- Settings › Background changes the whole app, with 12 dark and 12 light shades.
 
 ## Handy gestures and sound
 
