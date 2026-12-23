@@ -32,6 +32,7 @@ Settings → **App icon** lets you pick the background and logo colors. Because 
 
 - **Wheels:** tap Kg, Reps or RIR, scroll, then tap anywhere outside to save. **Type** opens the keypad, **Cancel** leaves everything as it was.
 - **Rest clock:** saving Reps and RIR ticks the set and starts the rest. Same numbers as last time? Just tap ✓.
+- **End workout:** once every set of the day is ticked, this button replaces Pause and Reset. It stops the clock and stores the end time, so Workout Length in the analysis is exact. If you tap it more than 10 minutes after the last set, Hunt asks when you finished. If you don't tap it, the last tick counts.
 - **Done in order:** sets go from the first to the last inside an exercise, and you can start with any exercise. If you leave one unfinished, Hunt tells you how many sets are left and asks before moving on, once per exercise. Settings › Done in order turns this off.
 - **Grey numbers:** tick Done on a set you did as suggested and the grey numbers become yours. Settings › Box suggestion chooses what they show: last time, or what to aim for next (more weight once every set reaches the top of the range, otherwise one more rep).
 - **Dumbbells:** Settings › Dumbbell weight says whether you type one dumbbell or both together. The analysis always counts both.
